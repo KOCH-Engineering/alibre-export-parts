@@ -1,0 +1,10 @@
+# Build output
+Source/bin/
+Source/obj/
+*.user
+.vs/
+
+# Installer output and logs
+installer/*.exe
+*.exe
+install.log
