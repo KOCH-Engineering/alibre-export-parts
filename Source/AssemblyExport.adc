@@ -1,10 +1,10 @@
 <AlibreDesignAddOn specificationVersion="2" friendlyName="Export Parts">
-  <Author name="KOCH Engineering" link=""/>
+  <Author name="KOCH Engineering – Henrik J. Koch, Denmark" link="https://www.linkedin.com/in/henrikjkoch/"/>
   <Copyright>(c) 2026 KOCH Engineering. Add-on host based on Stephen S. Mitchell's MIT-licensed Alibre Script add-on host.</Copyright>
   <DLL type="Managed" loadedWhen="Startup" location="AssemblyExport.dll"/>
   <Icon location="AssemblyExport.ico"/>
   <Menu text="Export Parts"/>
-  <Description>Developed by KOCH Engineering with help from Claude (Anthropic). Exports every part in the open assembly to STL and/or STEP in one click.</Description>
+  <Description>Developed by KOCH Engineering (Henrik J. Koch, Denmark) with help from Claude (Anthropic). Exports every part in the open assembly to STL and/or STEP in one click.</Description>
   <Workspace type="Always"/>
   <Property name="Identifier" value="{1D4F7F94-0D33-4FB4-A519-BB15083EB6E6}"/>
 </AlibreDesignAddOn>

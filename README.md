@@ -1,6 +1,6 @@
 # Export Parts – Alibre Design add-on
 
-**Developed by KOCH Engineering – with a lot of help from Claude (Anthropic).**
+**Developed by [KOCH Engineering](https://www.linkedin.com/in/henrikjkoch/) (Henrik J. Koch, Denmark), with a lot of help from Claude (Anthropic).**
 
 A ribbon button for Alibre Design that exports **every part in the open assembly** to
 **STL and/or STEP** in one click.
@@ -67,6 +67,10 @@ The script runs on a worker thread (Alibre Script dialogs need that), but everyt
 Alibre's geometry is sent to Alibre's UI thread (`RunOnUI`). COM objects Alibre creates during an
 export would otherwise belong to the worker thread and be released when it ends, which made
 Alibre fail when it was closed.
+
+## Related
+
+- [3Dconnexion Keys](https://github.com/KOCH-Engineering/alibre-3dconnexion-keys) puts Alibre commands, with names and icons, on the keys of a SpaceMouse Enterprise and a Keyboard Pro.
 
 ## License
 

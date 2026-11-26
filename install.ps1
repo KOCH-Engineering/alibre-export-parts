@@ -34,7 +34,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Build failed - see the output above.' }
 
 Write-Host "Copying to $InstallDir" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-$files = @('AssemblyExport.dll', 'AssemblyExport.adc', 'AssemblyExport.ico')
+$files = @('AssemblyExport.dll', 'AssemblyExport.adc', 'AssemblyExport.ico', 'linkedin.png')
 foreach ($f in $files) { Copy-Item (Join-Path $Output $f) $InstallDir -Force }
 Get-ChildItem $Output -Filter '*.dll' | Copy-Item -Destination $InstallDir -Force
 Copy-Item (Join-Path $Output 'scripts') $InstallDir -Recurse -Force

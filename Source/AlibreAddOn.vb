@@ -47,6 +47,7 @@ Namespace AlibreAddOnAssembly
         Private Const SCRIPT_NAME As String = "Export_Assembly_Parts.py"
         Private Const ROOT_ID As Integer = 4700
         Private Const CMD_EXPORT As Integer = 4701
+        Private Const CMD_ABOUT As Integer = 4702
         Private Const DIALOG_WATCH_MS As Integer = 600000
         Private Const MIN_DIALOG_WIDTH As Integer = 200
         Private Const MIN_DIALOG_HEIGHT As Integer = 120
@@ -123,13 +124,14 @@ Namespace AlibreAddOnAssembly
 
         Public Function SubMenuItems(menuId As Integer) As Array Implements IAlibreAddOn.SubMenuItems
             If menuId <> ROOT_ID Then Return Nothing
-            Return New Integer() {CMD_EXPORT}
+            Return New Integer() {CMD_EXPORT, CMD_ABOUT}
         End Function
 
         Public Function MenuItemText(menuId As Integer) As String Implements IAlibreAddOn.MenuItemText
             Select Case menuId
                 Case ROOT_ID : Return ADDON_TITLE
                 Case CMD_EXPORT : Return "Export STL/STEP"
+                Case CMD_ABOUT : Return "About…"
                 Case Else : Return String.Empty
             End Select
         End Function
@@ -138,6 +140,7 @@ Namespace AlibreAddOnAssembly
             Select Case menuId
                 Case ROOT_ID : Return ADDON_TITLE
                 Case CMD_EXPORT : Return "Export every part in the open assembly to STL and/or STEP"
+                Case CMD_ABOUT : Return "KOCH Engineering · Henrik J. Koch · Denmark"
                 Case Else : Return String.Empty
             End Select
         End Function
@@ -160,6 +163,11 @@ Namespace AlibreAddOnAssembly
         Public Function InvokeCommand(menuId As Integer, sessionIdentifier As String) As IAlibreAddOnCommand Implements IAlibreAddOn.InvokeCommand
             Try
                 If menuId = CMD_EXPORT Then RunScript(sessionIdentifier)
+                If menuId = CMD_ABOUT Then
+                    Using f As New AboutForm()
+                        f.ShowDialog(ResolveParentForm(sessionIdentifier))
+                    End Using
+                End If
             Catch ex As Exception
                 Log("InvokeCommand failed: " & ex.ToString())
                 MessageBox.Show("The command could not be started." & vbLf & vbLf & ex.Message,
