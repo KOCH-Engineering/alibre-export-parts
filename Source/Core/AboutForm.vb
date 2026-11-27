@@ -1,8 +1,8 @@
-' Export Parts - About window (KOCH Engineering, Henrik J. Koch, Denmark)
+' KOCH Export Parts - About window (KOCH Engineering, Henrik J. Koch, Denmark) - common to all KOCH add-ons - common to all KOCH add-ons
 Imports System.Drawing
 Imports System.Windows.Forms
 
-Namespace AlibreAddOnAssembly
+Namespace KochExportParts
 
     Friend Class AboutForm
         Inherits Form
@@ -21,7 +21,7 @@ Namespace AlibreAddOnAssembly
 
             Dim y = 18
             Try
-                Dim ico = IO.Path.Combine(AddOnRibbon.AddOnDirectory, "AssemblyExport.ico")
+                Dim ico = IO.Path.Combine(Plugin.AddOnFolder, "AssemblyExport.ico")
                 If IO.File.Exists(ico) Then
                     Using i As New Icon(ico, 64, 64)
                         Dim pb As New PictureBox With {.Image = i.ToBitmap(), .SizeMode = PictureBoxSizeMode.CenterImage,
@@ -33,8 +33,8 @@ Namespace AlibreAddOnAssembly
             Catch
             End Try
 
-            y = Centered("Export Parts", New Font("Segoe UI", 12.0F, FontStyle.Bold), Color.Black, y) + 2
-            y = Centered("for Alibre Design · version " & Version(), Font, Color.Gray, y) + 16
+            y = Centered("KOCH Export Parts", New Font("Segoe UI", 12.0F, FontStyle.Bold), Color.Black, y) + 2
+            y = Centered("for Alibre Design · version " & Plugin.Version, Font, Color.Gray, y) + 16
             y = CenteredLink("KOCH Engineering", New Font("Segoe UI", 11.0F, FontStyle.Bold), LinkedIn, y)
             y = CenteredLink("Henrik J. Koch", New Font("Segoe UI", 10.0F), LinkedIn, y)
             y = Centered("Denmark", New Font("Segoe UI", 10.0F), Color.DimGray, y)
@@ -48,11 +48,6 @@ Namespace AlibreAddOnAssembly
             AcceptButton = ok : CancelButton = ok
             ClientSize = New Size(ClientSize.Width, ok.Bottom + 14)
         End Sub
-
-        Private Shared Function Version() As String
-            Dim v = GetType(AboutForm).Assembly.GetName().Version
-            Return v.Major & "." & v.Minor & "." & v.Build
-        End Function
 
         Private Function Centered(text As String, f As Font, c As Color, y As Integer) As Integer
             Dim l As New Label With {.Text = text, .Font = f, .ForeColor = c, .AutoSize = False,

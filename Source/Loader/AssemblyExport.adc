@@ -1,6 +1,6 @@
-<AlibreDesignAddOn specificationVersion="2" friendlyName="Export Parts">
+<AlibreDesignAddOn specificationVersion="2" friendlyName="KOCH Export Parts">
   <Author name="KOCH Engineering – Henrik J. Koch, Denmark" link="https://www.linkedin.com/in/henrikjkoch/"/>
-  <Copyright>(c) 2026 KOCH Engineering. Add-on host based on Stephen S. Mitchell's MIT-licensed Alibre Script add-on host.</Copyright>
+  <Copyright>(c) 2026 KOCH Engineering</Copyright>
   <DLL type="Managed" loadedWhen="Startup" location="AssemblyExport.dll"/>
   <Icon location="AssemblyExport.ico"/>
   <Menu text="Export Parts"/>

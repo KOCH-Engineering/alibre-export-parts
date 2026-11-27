@@ -1,44 +1,69 @@
-# Builds and installs the "Export Parts" add-on for Alibre Design (KOCH Engineering).
-# Easiest: double-click install.cmd. Requires the .NET SDK. Close Alibre Design first.
+# Builds and installs the "KOCH Export Parts" add-on for Alibre Design (KOCH Engineering).
+# Easiest: double-click install.cmd. Requires the .NET SDK.
+#
+# If Alibre Design is running, only the core is updated (no restart needed):
+# then click Add-on > Export Parts > Reload add-on in Alibre.
 
 $ErrorActionPreference = 'Stop'
 
 $AddOnId    = '{1D4F7F94-0D33-4FB4-A519-BB15083EB6E6}'
 $InstallDir = Join-Path $env:ProgramData 'Alibre AddOns\AssemblyExport'
 $Source     = Join-Path $PSScriptRoot 'Source'
-$Output     = Join-Path $Source 'bin\Release\net48'
+$LoaderOut  = Join-Path $Source 'Loader\bin\Release\net48'
+$CoreOut    = Join-Path $Source 'Core\bin\Release\net48'
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-if (-not $isAdmin) { throw 'Run as administrator (the add-on is registered under HKLM).' }
-
-if (Get-Process -Name 'Alibre Design' -ErrorAction SilentlyContinue) {
-    throw 'Close Alibre Design and run this again.'
-}
-
-# Find the newest Alibre installation that has Alibre Script
-$alibre = Get-ChildItem (Join-Path $env:ProgramFiles 'Alibre Design*') -Directory |
-    Where-Object { Test-Path (Join-Path $_.FullName 'Program\Addons\AlibreScript\AlibreScriptAddOn.dll') } |
-    Sort-Object { [version](($_.Name -replace '^Alibre Design\s*','') -replace '[^0-9.]','') } -ErrorAction SilentlyContinue |
-    Select-Object -Last 1
-if (-not $alibre) { throw 'No Alibre Design installation with Alibre Script was found under Program Files.' }
-$progPath = (Join-Path $alibre.FullName 'Program') + '\'
-Write-Host "Building against $progPath" -ForegroundColor Cyan
+if (-not $isAdmin) { throw 'Run as administrator (the add-on is installed under ProgramData and registered under HKLM).' }
 
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
     throw 'The .NET SDK is missing. Install it from https://dotnet.microsoft.com/download and run this again.'
 }
 
-Write-Host 'Building add-on...' -ForegroundColor Cyan
-dotnet build (Join-Path $Source 'AssemblyExport.vbproj') -c Release ("-p:AlibreProgramPath=" + $progPath + '\')   # extra \ so the trailing \ does not escape the quote
+$alibreRunning = [bool](Get-Process -Name 'Alibre Design' -ErrorAction SilentlyContinue)
+$loaderInstalled = Test-Path (Join-Path $InstallDir 'AssemblyExport.Core.dll')   # 2.x (1.x had no core)
+$quick = $alibreRunning -and $loaderInstalled
+
+# --- core (never locked by Alibre) ---
+Write-Host 'Building core...' -ForegroundColor Cyan
+dotnet build (Join-Path $Source 'Core\AssemblyExport.Core.vbproj') -c Release
 if ($LASTEXITCODE -ne 0) { throw 'Build failed - see the output above.' }
+
+if (-not $quick) {
+    if ($alibreRunning) { throw 'First install: close Alibre Design and run this again.' }
+
+    # Find the newest Alibre installation
+    $alibre = Get-ChildItem (Join-Path $env:ProgramFiles 'Alibre Design*') -Directory |
+        Where-Object { Test-Path (Join-Path $_.FullName 'Program\AlibreAddOn.dll') } |
+        Sort-Object { [version](($_.Name -replace '^Alibre Design\s*','') -replace '[^0-9.]','') } -ErrorAction SilentlyContinue |
+        Select-Object -Last 1
+    if (-not $alibre) { throw 'No Alibre Design installation was found under Program Files.' }
+    $progPath = (Join-Path $alibre.FullName 'Program') + '\'
+    Write-Host "Building loader against $progPath" -ForegroundColor Cyan
+    dotnet build (Join-Path $Source 'Loader\AssemblyExport.vbproj') -c Release ("-p:AlibreProgramPath=" + $progPath + '\')   # extra \ so the trailing \ does not escape the quote
+    if ($LASTEXITCODE -ne 0) { throw 'Build failed - see the output above.' }
+}
 
 Write-Host "Copying to $InstallDir" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-$files = @('AssemblyExport.dll', 'AssemblyExport.adc', 'AssemblyExport.ico', 'linkedin.png')
-foreach ($f in $files) { Copy-Item (Join-Path $Output $f) $InstallDir -Force }
-Get-ChildItem $Output -Filter '*.dll' | Copy-Item -Destination $InstallDir -Force
-Copy-Item (Join-Path $Output 'scripts') $InstallDir -Recurse -Force
-Remove-Item (Join-Path $InstallDir 'scripts\library\Eksporter_Assembly_Parter.py') -ErrorAction SilentlyContinue   # old Danish version
+Copy-Item (Join-Path $CoreOut 'AssemblyExport.Core.dll') $InstallDir -Force
+Copy-Item (Join-Path $CoreOut 'linkedin.png') $InstallDir -Force
+
+if ($quick) {
+    Write-Host ''
+    Write-Host 'Alibre Design is running: the core was updated.' -ForegroundColor Green
+    Write-Host 'In Alibre click  Add-on > Export Parts > Reload add-on  to use it.' -ForegroundColor Green
+    exit 0
+}
+
+Copy-Item (Join-Path $LoaderOut 'AssemblyExport.dll') $InstallDir -Force
+Copy-Item (Join-Path $LoaderOut 'AssemblyExport.adc') $InstallDir -Force
+Copy-Item (Join-Path $LoaderOut 'AssemblyExport.ico') $InstallDir -Force
+# Remove version 1.x (Alibre Script / IronPython)
+foreach ($old in @('IronPython.dll','IronPython.Modules.dll','IronPython.SQLite.dll','IronPython.Wpf.dll','Microsoft.Dynamic.dll',
+                   'Microsoft.Scripting.dll','Microsoft.Scripting.Metadata.dll','LICENSE-host-template.txt')) {
+    Remove-Item (Join-Path $InstallDir $old) -Force -ErrorAction SilentlyContinue
+}
+Remove-Item (Join-Path $InstallDir 'scripts') -Recurse -Force -ErrorAction SilentlyContinue
 
 Write-Host 'Registering the add-on with Alibre...' -ForegroundColor Cyan
 $key = 'HKLM:\SOFTWARE\Alibre Design Add-Ons'
@@ -46,5 +71,4 @@ if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
 New-ItemProperty -Path $key -Name $AddOnId -Value $InstallDir -PropertyType String -Force | Out-Null
 
 Write-Host ''
-Write-Host 'Done. Start Alibre Design, open an assembly and find the button on the Add-on tab > Export Parts.' -ForegroundColor Green
-Write-Host "The script is in $InstallDir\scripts\library and can be edited without rebuilding."
+Write-Host 'Done. Start Alibre Design and click  Add-on > Export Parts > Export parts...' -ForegroundColor Green

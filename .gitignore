@@ -8,3 +8,5 @@ Source/obj/
 installer/*.exe
 *.exe
 install.log
+bin/
+obj/

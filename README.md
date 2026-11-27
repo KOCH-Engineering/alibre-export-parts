@@ -10,24 +10,34 @@ A ribbon button for Alibre Design that exports **every part in the open assembly
 ## Features
 
 - Exports all parts of the open assembly, including sub-assemblies (optional)
-- STL and/or STEP (AP214 or AP203)
+- STL and/or STEP (AP214, AP242 or AP203)
 - Each unique part file is exported once, even if it is used many times
 - File names come from the part files (`Bracket.AD_PRT` → `Bracket.stl` / `Bracket.stp`)
 - Skips **suppressed** parts (and optionally **hidden** parts)
 - Remembers the last output folder and options
+- Works on a single part too
+- **Reload add-on**: install updates without restarting Alibre
 
 ![Export summary](docs/summary.png)
 
+## Menu
+
+| Add-on → Export Parts | |
+|---|---|
+| **Export parts…** | Choose folder and formats, then export |
+| **About…** | Version, KOCH Engineering and links |
+| **Reload add-on** | Loads a newly installed version without restarting Alibre |
+
 ## Requirements
 
-- Alibre Design **Professional or Expert** (Alibre Script is required), version 29.x
+- Alibre Design (64-bit), tested with version 29. Since 2.0, Alibre Script is **not** needed.
 - Windows 64-bit
 
 ## Install
 
 1. Download `ExportParts-Setup-x.y.z.zip` from **[Releases](../../releases)** and unzip it.
 2. Close Alibre Design and run `ExportParts-Setup-x.y.z.exe` (Yes / Next / Finish).
-3. Open an assembly and click **Add-on → Export Parts**.
+3. Open an assembly and click **Add-on → Export Parts → Export parts…**
 
 The installer is not code-signed, so Windows SmartScreen may say *"Windows protected your PC"*:
 click **More info → Run anyway**.
@@ -39,18 +49,15 @@ Uninstall from **Windows Settings → Apps → Export Parts (Alibre add-on)**.
 | What | Where |
 |---|---|
 | Add-on | `C:\ProgramData\Alibre AddOns\AssemblyExport` |
-| Export script (editable) | `…\AssemblyExport\scripts\library\Export_Assembly_Parts.py` |
 | Settings | `%APPDATA%\Koch Engineering\AssemblyExport\settings.ini` |
 | Log | `%LOCALAPPDATA%\Alibre AddOns\AssemblyExport\addon.log` |
 
-The export script can be edited without rebuilding – changes apply the next time you click the button.
-
 ## Build from source
 
-Requirements: .NET SDK (5.0 or newer) and Alibre Design with Alibre Script installed.
+Requirements: .NET SDK (5.0 or newer) and Alibre Design.
 
 1. Close Alibre Design.
-2. Double-click `install.cmd` and answer **Yes** to the administrator prompt.
+2. Double-click `install.cmd` and answer **Yes** to the administrator prompt. Later updates can be installed while Alibre is open; then click **Reload add-on**.
    It builds against the newest Alibre installation, copies the add-on to
    `C:\ProgramData\Alibre AddOns\AssemblyExport` and registers it. Output is logged to `install.log`.
 
@@ -59,18 +66,20 @@ To build the installer, install [NSIS](https://nsis.sourceforge.io/) and run
 
 ### How it works
 
-- `Source/AlibreAddOn.vb` – the add-on: adds the ribbon button and runs the Python script with IronPython.
-- `Source/scripts/bootstrap.py` – makes the Alibre Script API available to the script.
-- `Source/scripts/library/Export_Assembly_Parts.py` – the export itself.
+```
+Source/Loader   AssemblyExport.dll       – the small DLL Alibre loads (references AlibreX / AlibreAddOn)
+Source/Core     AssemblyExport.Core.dll  – export, dialogs (.NET Framework 4.8, VB.NET, Alibre used late-bound)
+installer/      NSIS script
+```
 
-The script runs on a worker thread (Alibre Script dialogs need that), but everything that touches
-Alibre's geometry is sent to Alibre's UI thread (`RunOnUI`). COM objects Alibre creates during an
-export would otherwise belong to the worker thread and be released when it ends, which made
-Alibre fail when it was closed.
+Alibre locks the add-on DLL while it runs, so the loader only reads the core into memory. **Reload add-on** swaps in a newly installed core. The export walks the assembly through the AlibreX API on Alibre's own UI thread and calls `ExportSTL2` / `ExportAP214` (AP242, AP203) on each unique part.
+
+Version 1.x ran a Python script through Alibre Script / IronPython. 2.0 does the same work directly in .NET, uses the same settings file, and removes the old files when it is installed.
 
 ## Related
 
 - [3Dconnexion Keys](https://github.com/KOCH-Engineering/alibre-3dconnexion-keys) puts Alibre commands, with names and icons, on the keys of a SpaceMouse Enterprise and a Keyboard Pro.
+- [Send to PrusaSlicer](https://github.com/KOCH-Engineering/alibre-send-to-prusaslicer) sends the open part or assembly straight to PrusaSlicer.
 
 ## License
 
