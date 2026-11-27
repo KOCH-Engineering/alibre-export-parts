@@ -112,6 +112,9 @@ Namespace KochExportParts
             _modeLast.Checked = (s.FolderMode <> Settings.ModeAssembly)
             _modeAsm.Checked = (s.FolderMode = Settings.ModeAssembly)
             _modeAsm.Enabled = (modelPath <> "")
+            If modelPath = "" Then
+                _modeAsm.Text &= "  – not available: the assembly is not in a Windows folder (e.g. opened from the PDM vault)"
+            End If
             _stl.Checked = s.Stl
             _stlQuality.Checked = s.UseAlibreStlSettings
             _stlQuality.Enabled = s.Stl
