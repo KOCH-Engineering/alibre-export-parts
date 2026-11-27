@@ -1,12 +1,14 @@
 # Changelog
 
-## 2.0.0 – 2026-11-27
+## 2.0.4 – 2026-11-27
 - Rebuilt like the other KOCH Engineering add-ons: a small loader and a core that **Reload add-on** can swap without restarting Alibre.
 - No more IronPython / Alibre Script; the export runs directly through the AlibreX API. The installer is about 0.2 MB instead of 1.5 MB.
 - New export window in the common style, with the KOCH Engineering credits; the same options and settings file as 1.x.
 - Menu: **Export parts…**, **About…**, **Reload add-on**, the same as in the other KOCH add-ons.
 - STEP AP242 added; a single open part can be exported too.
 - New icon with the common orange arrow.
+- Files from the PDM vault: the "Export folder next to the assembly" option explains why it's unavailable.
+- "Open the folder?" reuses an Explorer window that already shows the folder.
 
 ## 1.1.0 – 2026-11-22
 - New options: **Skip suppressed parts** (on by default) and **Skip hidden parts**.

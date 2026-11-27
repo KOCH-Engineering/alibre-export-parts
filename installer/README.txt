@@ -32,7 +32,7 @@ UNINSTALL
 Windows Settings -> Apps -> "Export Parts (Alibre add-on)".
 
 VERSION HISTORY
-  2.0.0  Rebuilt like the other KOCH Engineering add-ons: no IronPython /
+  2.0.4  Rebuilt like the other KOCH Engineering add-ons: no IronPython /
          Alibre Script, own export window, About..., Reload add-on,
          STEP AP242, common icon style.
   1.1.0  Skip suppressed/hidden parts; export via AlibreX; fixed an error

@@ -20,8 +20,6 @@ A ribbon button for Alibre Design that exports **every part in the open assembly
 - Works on a single part too
 - **Reload add-on**: install updates without restarting Alibre
 
-![Export summary](docs/summary.png)
-
 ## Menu
 
 | Add-on → Export Parts | |
