@@ -86,5 +86,6 @@ Version 1.x ran a Python script through Alibre Script / IronPython. 2.0 does the
 ## License
 
 © 2026 KOCH Engineering – [MIT License](LICENSE).
-The add-on host is adapted from Stephen S. Mitchell's MIT-licensed template. See
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Version 1.x used an add-on host adapted from Stephen S. Mitchell's MIT-licensed Alibre Script template; 2.0 no longer contains it.
+
+Alibre and Alibre Design are trademarks of Alibre, LLC. This project is not affiliated with or endorsed by Alibre, LLC.
