@@ -113,7 +113,9 @@ Namespace KochExportParts
             _modeAsm.Checked = (s.FolderMode = Settings.ModeAssembly)
             _modeAsm.Enabled = (modelPath <> "")
             If modelPath = "" Then
-                _modeAsm.Text &= "  – not available: the assembly is not in a Windows folder (e.g. opened from the PDM vault)"
+                _modeAsm.Text &= "  (not for vault files)"
+                Dim t As New ToolTip()
+                t.SetToolTip(_modeAsm, "Alibre has no Windows folder for this assembly - e.g. it was opened from the PDM vault.")
             End If
             _stl.Checked = s.Stl
             _stlQuality.Checked = s.UseAlibreStlSettings
