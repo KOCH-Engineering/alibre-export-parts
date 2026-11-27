@@ -100,14 +100,45 @@ Namespace KochExportParts
                 msg &= vbCrLf & vbCrLf & "Open the folder?"
                 If MessageBox.Show(owner, msg, Title, MessageBoxButtons.YesNo,
                                    If(r.Errors.Count > 0, MessageBoxIcon.Warning, MessageBoxIcon.Information)) = DialogResult.Yes Then
-                    Try
-                        Process.Start("explorer.exe", """" & s.LastFolder & """")
-                    Catch
-                    End Try
+                    OpenFolder(s.LastFolder)
                 End If
             Else
                 MessageBox.Show(owner, msg, Title, MessageBoxButtons.OK, If(r.Errors.Count > 0, MessageBoxIcon.Warning, MessageBoxIcon.Information))
             End If
+        End Sub
+
+        <Runtime.InteropServices.DllImport("user32.dll")>
+        Private Shared Function SetForegroundWindow(h As IntPtr) As Boolean
+        End Function
+        <Runtime.InteropServices.DllImport("user32.dll")>
+        Private Shared Function ShowWindow(h As IntPtr, cmd As Integer) As Boolean
+        End Function
+
+        ''' <summary>Brings an Explorer window that already shows the folder to the front; opens a new one only if there is none.</summary>
+        Private Shared Sub OpenFolder(folder As String)
+            Dim target = Path.GetFullPath(folder).TrimEnd("\"c)
+            Try
+                Dim shell = Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application"))
+                For Each w In shell.Windows()
+                    Try
+                        Dim p As String = CStr(w.Document.Folder.Self.Path)
+                        If String.Equals(p.TrimEnd("\"c), target, StringComparison.OrdinalIgnoreCase) Then
+                            w.Refresh()
+                            Dim h = New IntPtr(CLng(w.HWND))
+                            ShowWindow(h, 9)
+                            SetForegroundWindow(h)
+                            Return
+                        End If
+                    Catch
+                    End Try
+                Next
+            Catch ex As Exception
+                Log("Looking for an open Explorer window failed: " & ex.Message)
+            End Try
+            Try
+                Process.Start("explorer.exe", """" & target & """")
+            Catch
+            End Try
         End Sub
 
         Public Sub Dispose() Implements IDisposable.Dispose
