@@ -58,6 +58,7 @@ Namespace KochExportParts
             Dim s = Settings.Load()
             Dim modelName = Exporter.SafeName(Exporter.Str(Function() session.Name, "Model"))
             Dim modelPath = Exporter.Str(Function() session.FilePath, "")
+            Log("Export: " & kind & " '" & modelName & "', file: " & If(modelPath = "", "(none)", modelPath))
             Using f As New ExportForm(s, modelName, modelPath, kind)
                 If f.ShowDialog(owner) <> DialogResult.OK Then Return
             End Using

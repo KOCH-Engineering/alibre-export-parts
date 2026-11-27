@@ -51,6 +51,7 @@ Namespace KochExportParts
                 used(base) = n + 1
                 If n > 0 Then base &= "_" & (n + 1)
                 report?.Invoke(base, i, parts.Count)
+                Plugin.Log("  " & base & " (" & p.Count & "x)  " & If(p.FilePath = "", "(no file)", p.FilePath))
                 Dim jobs As New List(Of String)
                 If s.Stl Then jobs.Add(".stl")
                 If s.Step Then jobs.Add(".stp")
