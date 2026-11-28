@@ -89,3 +89,7 @@ Version 1.x ran a Python script through Alibre Script / IronPython. 2.0 does the
 Version 1.x used an add-on host adapted from Stephen S. Mitchell's MIT-licensed Alibre Script template; 2.0 no longer contains it.
 
 Alibre and Alibre Design are trademarks of Alibre, LLC. This project is not affiliated with or endorsed by Alibre, LLC.
+
+## Support
+
+This project is free and open source. If it saves you time and you'd like to say thanks, you can [buy me a coffee ☕](https://buymeacoffee.com/henrikkoch) – thank you!
