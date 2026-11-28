@@ -81,7 +81,7 @@ Version 1.x ran a Python script through Alibre Script / IronPython. 2.0 does the
 ## Related
 
 - [3Dconnexion Keys](https://github.com/KOCH-Engineering/alibre-3dconnexion-keys) puts Alibre commands, with names and icons, on the keys of a SpaceMouse Enterprise and a Keyboard Pro.
-- [Send to PrusaSlicer](https://github.com/KOCH-Engineering/alibre-send-to-prusaslicer) sends the open part or assembly straight to PrusaSlicer.
+- [Send to Slicer](https://github.com/KOCH-Engineering/alibre-send-to-slicer) sends the open part or assembly straight to PrusaSlicer, Bambu Studio or OrcaSlicer.
 
 ## License
 
