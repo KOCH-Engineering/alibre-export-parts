@@ -1,7 +1,7 @@
 Export Parts - Alibre Design add-on
 ===================================
 Developed by KOCH Engineering (Henrik J. Koch, Denmark)
-with a lot of help from Claude (Anthropic).
+Built with Claude (Anthropic).
 https://www.linkedin.com/in/henrikjkoch/
 https://github.com/KOCH-Engineering/alibre-export-parts
 
