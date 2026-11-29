@@ -8,7 +8,7 @@
     <OptionStrict>Off</OptionStrict>
     <OptionInfer>On</OptionInfer>
     <OptionExplicit>On</OptionExplicit>
-    <Version>2.0.6</Version>
+    <Version>2.1.0</Version>
     <Product>KOCH Export Parts (KOCH Engineering)</Product>
     <AssemblyTitle>KOCH Export Parts core</AssemblyTitle>
     <Company>KOCH Engineering</Company>
@@ -22,6 +22,9 @@
   <ItemGroup>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
   </ItemGroup>
 
   <!-- Only if the .NET Framework 4.8 developer pack is not installed -->

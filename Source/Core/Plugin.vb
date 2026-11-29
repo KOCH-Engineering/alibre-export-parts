@@ -35,6 +35,10 @@ Namespace KochExportParts
             AddOnFolder = installFolder
             _log = logIt
             Log("Core " & Version & " loaded")
+            Try
+                Updater.Start("Export Parts", "alibre-export-parts", "ExportParts-Setup-", Version, logIt, 20000)
+            Catch
+            End Try
         End Sub
 
         Public Sub ShowAbout(owner As IWin32Window)

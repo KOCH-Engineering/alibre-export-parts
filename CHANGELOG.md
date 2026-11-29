@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0 – 2026-11-29
+- **Automatic updates**: once a day the add-on checks GitHub for a newer release. A window shows what's new; **Update** downloads the installer, checks its SHA-256 and installs it silently when you close Alibre Design (Windows asks for permission once). **Later**, **Skip this version**, and *Check for updates automatically* can be switched off. **About → Check for updates** checks at once.
+- The installer can run silently (`/S`), used by the update.
+- About: title without "KOCH", "Built with Claude (Anthropic)" and a Buy me a coffee link (from 2.0.5/2.0.6).
+- "Next to the assembly" is disabled for files from the PDM vault, with a tooltip; Open folder reuses an Explorer window.
+
 ## 2.0.4 – 2026-11-27
 - Rebuilt like the other KOCH Engineering add-ons: a small loader and a core that **Reload add-on** can swap without restarting Alibre.
 - No more IronPython / Alibre Script; the export runs directly through the AlibreX API. The installer is about 0.2 MB instead of 1.5 MB.
