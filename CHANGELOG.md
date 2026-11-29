@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Update: the installer is checked once more just before it runs. README: *Updates and privacy*.
+
 ## 2.1.1 – 2026-11-29
 - Update window: shows the add-on icon and "KOCH Engineering · add-on for Alibre Design"; a green "✓ Ready" when the download is done; the release notes are no longer shown selected.
 

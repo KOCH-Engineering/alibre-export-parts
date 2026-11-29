@@ -54,6 +54,15 @@ Uninstall from **Windows Settings → Apps → Export Parts (Alibre add-on)**.
 | Settings | `%APPDATA%\Koch Engineering\AssemblyExport\settings.ini` |
 | Log | `%LOCALAPPDATA%\Alibre AddOns\AssemblyExport\addon.log` |
 
+## Updates and privacy
+
+Once a day the add-on asks GitHub for the latest release of this repository (`api.github.com/repos/KOCH-Engineering/…/releases/latest`). If there is a newer version, a window shows what's new and offers **Update**, **Later** or **Skip this version**. **About → Check for updates** checks at once.
+
+- **Nothing about you is sent.** The check is an ordinary anonymous HTTPS request to GitHub – no data about you, your PC, your files or Alibre. KOCH Engineering runs no server and receives nothing.
+- **Nothing is installed without you.** You click **Update**, and Windows asks for permission when the installer runs (after you close Alibre Design).
+- **The download is checked** against the SHA-256 checksum GitHub publishes for the release, and checked again just before it runs.
+- **You can switch it off** with *Check for updates automatically* in the update window.
+
 ## Build from source
 
 Requirements: .NET SDK (5.0 or newer) and Alibre Design.
