@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.1 – 2026-11-29
+- Update window: shows the add-on icon and "KOCH Engineering · add-on for Alibre Design"; a green "✓ Ready" when the download is done; the release notes are no longer shown selected.
+
 ## 2.1.0 – 2026-11-29
 - **Automatic updates**: once a day the add-on checks GitHub for a newer release. A window shows what's new; **Update** downloads the installer, checks its SHA-256 and installs it silently when you close Alibre Design (Windows asks for permission once). **Later**, **Skip this version**, and *Check for updates automatically* can be switched off. **About → Check for updates** checks at once.
 - The installer can run silently (`/S`), used by the update.

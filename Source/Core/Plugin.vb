@@ -36,7 +36,7 @@ Namespace KochExportParts
             _log = logIt
             Log("Core " & Version & " loaded")
             Try
-                Updater.Start("Export Parts", "alibre-export-parts", "ExportParts-Setup-", Version, logIt, 20000)
+                Updater.Start("Export Parts", "alibre-export-parts", "ExportParts-Setup-", Version, logIt, 20000, IO.Path.Combine(installFolder, "AssemblyExport.ico"))
             Catch
             End Try
         End Sub

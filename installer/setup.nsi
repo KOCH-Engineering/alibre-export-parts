@@ -12,7 +12,7 @@ Unicode true
 !include "LogicLib.nsh"
 
 !define APPNAME   "Export Parts (Alibre add-on)"
-!define VERSION   "2.1.0"
+!define VERSION   "2.1.1"
 !define PUBLISHER "KOCH Engineering"
 !define ADDONID   "{1D4F7F94-0D33-4FB4-A519-BB15083EB6E6}"
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\AssemblyExport"
