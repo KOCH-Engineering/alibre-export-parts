@@ -1,6 +1,8 @@
 Unicode true
 ; KOCH Export Parts - installer (KOCH Engineering)
 ; Build: build both projects (Release), then  makensis installer\setup.nsi
+; Signed build (shows "Publisher: KOCH Engineering" in the UAC prompt):
+;   makensis /DSIGN installer\setup.nsi      - see installer\SIGNING.md
 !ifndef LOADER
   !define LOADER "..\Source\Loader\bin\Release\net48"
 !endif
@@ -22,6 +24,12 @@ OutFile "ExportParts-Setup-${VERSION}.exe"
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
 BrandingText "${PUBLISHER} - Henrik J. Koch, Denmark"
+
+; Authenticode signing of the installer and the uninstaller (needs NSIS 3.08+)
+!ifdef SIGN
+  !finalize '"${__FILEDIR__}\sign.cmd" "%1"' = 0
+  !uninstfinalize '"${__FILEDIR__}\sign.cmd" "%1"' = 0
+!endif
 
 VIProductVersion "${VERSION}.0"
 VIAddVersionKey "ProductName" "${APPNAME}"
