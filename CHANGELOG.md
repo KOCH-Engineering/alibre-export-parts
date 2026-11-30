@@ -2,7 +2,7 @@
 
 ## Unreleased
 - **Report a problem…** (About window): write what happened; the add-on saves a zip with its log and settings on your Desktop and opens an e-mail to KOCH Engineering - you attach the zip and send it. Nothing is sent automatically. File names and your Windows user name are hidden in the report by default.
-- Update: the installer is checked once more just before it runs. README: *Updates and privacy*.
+- Update: the installer is checked once more just before it runs. **About → Check automatically once a day** switches the daily check off and on. README: *Updates and privacy*.
 
 ## 2.1.1 – 2026-11-29
 - Update window: shows the add-on icon and "KOCH Engineering · add-on for Alibre Design"; a green "✓ Ready" when the download is done; the release notes are no longer shown selected.

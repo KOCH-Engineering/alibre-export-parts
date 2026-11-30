@@ -65,6 +65,16 @@ Once a day the add-on asks GitHub for the latest release of this repository (`ap
 - **The download is checked** against the SHA-256 checksum GitHub publishes for the release, and checked again just before it runs.
 - **You can switch it off** at any time: **About → Check automatically once a day** (also in the update window).
 
+## Something not working? Report a problem
+
+**About → Report a problem…** – write a few lines about what happened and click **Create report**. A zip file with the add-on's log and settings is saved on your Desktop (open it first if you want to see what's in it), and your e-mail program opens with a message to KOCH Engineering: attach the zip and send it.
+
+- **Nothing is sent automatically** – you decide whether to send the e-mail.
+- **Your names stay with you:** *Hide file names and my Windows user name* is ticked by default, so names of your parts, assemblies and exports become `<file 1>`, `<file 2>` …, and your Windows user name `<user>`. Your own files are not changed.
+- The report is only used to find the problem. Please don't post logs in the forum or on GitHub – they are public.
+
+There are many Alibre versions, printers, slicers and Windows setups out there – far more than can be tested here. A report is the quickest way to get a problem on your PC fixed.
+
 ## Build from source
 
 Requirements: .NET SDK (5.0 or newer) and Alibre Design.
