@@ -1,7 +1,7 @@
 # Changelog
 
 
-## Unreleased
+## 2.1.3 – 2026-11-30
 - Report a problem: the zip is saved in *Documents\KOCH Engineering reports* (was the Desktop), so **Show in folder** opens a folder window with it – on the Desktop it only selected the icon behind all windows.
 - Report a problem: the report window closes when the report is made, so only the result is left on the screen; it always shows the e-mail address (with **Copy address**), as it can't be known whether an e-mail program really opened (a browser may take the mailto link and do nothing).
 - Report a problem: when the report is made, a window on top of everything shows where the zip file is (full path), with **Show in folder** and **Copy path** – the e-mail window could hide the Desktop. Alibre's start window *Home* is no longer renamed in the report.
