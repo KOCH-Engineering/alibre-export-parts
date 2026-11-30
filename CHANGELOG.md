@@ -2,7 +2,7 @@
 
 
 
-## 2.2.0 – unreleased
+## 2.2.0 – 2026-11-30
 - **Updates without closing Alibre Design**: after you click **Update**, the add-on installs the new version at once and reloads itself. Only when the part Alibre keeps open (the loader) has changed – as in this version – the update waits until you close Alibre.
 - **One name everywhere** (KOCH Engineering add-ons now follow one rule): the add-on is installed in `C:\ProgramData\Alibre AddOns\KochExportParts` (was `AssemblyExport`), with `KochExportParts.dll`; settings in `%APPDATA%\KOCH Engineering\KochExportParts`, log in `%LOCALAPPDATA%\Alibre AddOns\KochExportParts`; installer `KOCH-Export-Parts-Setup-x.y.z.exe`. The old folders are cleaned up: the installer removes the old add-on folder and its entry in Windows' app list, and the add-on moves your settings and log the first time it starts.
 - Downloaded update installers are deleted after a day.
