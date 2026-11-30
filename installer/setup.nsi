@@ -14,7 +14,7 @@ Unicode true
 
 Var Hot   ; 1 = /HOT: update while Alibre Design runs (only the core; the loader must be unchanged)
 
-!define APPNAME   "Export Parts (Alibre add-on)"
+!define APPNAME   "KOCH Export Parts (Alibre add-on)"
 !define VERSION   "2.2.0"
 !define PUBLISHER "KOCH Engineering"
 !define ADDONID   "{1D4F7F94-0D33-4FB4-A519-BB15083EB6E6}"
