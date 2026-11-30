@@ -10,15 +10,27 @@ Unicode true
 !include "MUI2.nsh"
 !include "x64.nsh"
 !include "LogicLib.nsh"
+!include "FileFunc.nsh"
+
+Var Hot   ; 1 = /HOT: update while Alibre Design runs (only the core; the loader must be unchanged)
 
 !define APPNAME   "Export Parts (Alibre add-on)"
-!define VERSION   "2.1.3"
+!define VERSION   "2.2.0"
 !define PUBLISHER "KOCH Engineering"
 !define ADDONID   "{1D4F7F94-0D33-4FB4-A519-BB15083EB6E6}"
-!define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\AssemblyExport"
+!define NAME      "KochExportParts"
+!define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${NAME}"
+; before 2.2 the add-on was called AssemblyExport (folder, DLLs, uninstall entry)
+!define OLDNAME   "AssemblyExport"
+; the loader in this installer - an update while Alibre runs (/HOT) is only possible if the installed one is the same
+!getdllversion "${LOADER}\${NAME}.dll" LOADERV_
+!define /math LOADERV_HI ${LOADERV_1} << 16
+!define /math LOADERV_HI2 ${LOADERV_HI} | ${LOADERV_2}
+!define /math LOADERV_LO ${LOADERV_3} << 16
+!define /math LOADERV_LO2 ${LOADERV_LO} | ${LOADERV_4}
 
 Name "${APPNAME}"
-OutFile "ExportParts-Setup-${VERSION}.exe"
+OutFile "KOCH-Export-Parts-Setup-${VERSION}.exe"
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
 BrandingText "${PUBLISHER} - Henrik J. Koch, Denmark"
@@ -31,8 +43,8 @@ VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "LegalCopyright" "(c) 2026 ${PUBLISHER}"
 VIAddVersionKey "Comments" "Developed by ${PUBLISHER} (Henrik J. Koch, Denmark)"
 
-!define MUI_ICON   "${LOADER}\AssemblyExport.ico"
-!define MUI_UNICON "${LOADER}\AssemblyExport.ico"
+!define MUI_ICON   "${LOADER}\${NAME}.ico"
+!define MUI_UNICON "${LOADER}\${NAME}.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "KOCH Export Parts for Alibre Design"
 !define MUI_WELCOMEPAGE_TEXT "KOCH Engineering - Henrik J. Koch - Denmark - © 2026$\r$\nBuilt with Claude (Anthropic).$\r$\n$\r$\nExports every part of the open assembly to STL and/or STEP in one click.$\r$\n$\r$\nRequires Alibre Design (64-bit).$\r$\n$\r$\nPlease close Alibre Design before you continue."
@@ -73,7 +85,24 @@ VIAddVersionKey "Comments" "Developed by ${PUBLISHER} (Henrik J. Koch, Denmark)"
 
 Function .onInit
   SetShellVarContext all
-  StrCpy $INSTDIR "$APPDATA\Alibre AddOns\AssemblyExport"
+  StrCpy $INSTDIR "$APPDATA\Alibre AddOns\${NAME}"
+  ; /HOT (from the add-on's own update, Alibre running): only if the installed loader is this one,
+  ; otherwise exit with code 3 and change nothing - the update then runs when Alibre closes
+  StrCpy $Hot 0
+  ${GetParameters} $R0
+  ClearErrors
+  ${GetOptions} $R0 "/HOT" $R1
+  ${IfNot} ${Errors}
+    StrCpy $Hot 1
+    ClearErrors
+    GetDLLVersion "$INSTDIR\${NAME}.dll" $R2 $R3
+    ${If} ${Errors}
+    ${OrIf} $R2 != ${LOADERV_HI2}
+    ${OrIf} $R3 != ${LOADERV_LO2}
+      SetErrorLevel 3
+      Quit
+    ${EndIf}
+  ${EndIf}
   ${IfNot} ${RunningX64}
     MessageBox MB_ICONSTOP "Alibre Design requires 64-bit Windows." /SD IDOK
     Abort
@@ -97,30 +126,34 @@ Function .onInit
 FunctionEnd
 
 Section "Install"
-  !insertmacro CheckAlibre
   SetRegView 64
   SetOutPath "$INSTDIR"
+  ${If} $Hot == 1
+    ; Alibre runs and has the loader open: it is unchanged, so only the rest is written; the add-on
+    ; then reloads its core itself
+    SetOverwrite try
+    File "${LOADER}\${NAME}.adc"
+    File "${LOADER}\${NAME}.ico"
+  ${Else}
+    !insertmacro CheckAlibre
+    SetOverwrite on
+    File "${LOADER}\${NAME}.dll"
+    File "${LOADER}\${NAME}.adc"
+    File "${LOADER}\${NAME}.ico"
+  ${EndIf}
   SetOverwrite on
-  File "${LOADER}\AssemblyExport.dll"
-  File "${LOADER}\AssemblyExport.adc"
-  File "${LOADER}\AssemblyExport.ico"
-  File "${CORE}\AssemblyExport.Core.dll"
+  File "${CORE}\${NAME}.Core.dll"
   File "${CORE}\linkedin.png"
   File "README.txt"
   File "/oname=LICENSE.txt" "..\LICENSE"
 
-  ; Remove version 1.x (Alibre Script / IronPython) and the old Danish version
-  Delete "$INSTDIR\IronPython.dll"
-  Delete "$INSTDIR\IronPython.Modules.dll"
-  Delete "$INSTDIR\IronPython.SQLite.dll"
-  Delete "$INSTDIR\IronPython.Wpf.dll"
-  Delete "$INSTDIR\Microsoft.Dynamic.dll"
-  Delete "$INSTDIR\Microsoft.Scripting.dll"
-  Delete "$INSTDIR\Microsoft.Scripting.Metadata.dll"
-  Delete "$INSTDIR\LICENSE-host-template.txt"
-  RMDir /r "$INSTDIR\scripts"
-  Delete "$INSTDIR\LAES_MIG.txt"
-  Delete "$INSTDIR\Afinstaller.exe"
+  ; Before 2.2 (and in 1.x) the add-on lived in ...\Alibre AddOns\AssemblyExport - remove it and its
+  ; uninstall entry. Alibre finds this one through the same add-on ID below. Your settings are moved
+  ; by the add-on itself the first time it starts.
+  ${If} $Hot != 1
+    RMDir /r "$APPDATA\Alibre AddOns\${OLDNAME}"
+  ${EndIf}
+  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${OLDNAME}"
 
   ; Register the add-on with Alibre
   WriteRegStr HKLM "SOFTWARE\Alibre Design Add-Ons" "${ADDONID}" "$INSTDIR"
@@ -131,7 +164,7 @@ Section "Install"
   WriteRegStr HKLM "${UNINSTKEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKLM "${UNINSTKEY}" "Publisher" "${PUBLISHER}"
   WriteRegStr HKLM "${UNINSTKEY}" "URLInfoAbout" "https://github.com/KOCH-Engineering/alibre-export-parts"
-  WriteRegStr HKLM "${UNINSTKEY}" "DisplayIcon" "$INSTDIR\AssemblyExport.ico"
+  WriteRegStr HKLM "${UNINSTKEY}" "DisplayIcon" "$INSTDIR\${NAME}.ico"
   WriteRegStr HKLM "${UNINSTKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKLM "${UNINSTKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKLM "${UNINSTKEY}" "NoModify" 1
@@ -144,10 +177,12 @@ Section "Uninstall"
   SetRegView 64
   DeleteRegValue HKLM "SOFTWARE\Alibre Design Add-Ons" "${ADDONID}"
   DeleteRegKey HKLM "${UNINSTKEY}"
-  Delete "$INSTDIR\AssemblyExport.dll"
-  Delete "$INSTDIR\AssemblyExport.Core.dll"
-  Delete "$INSTDIR\AssemblyExport.adc"
-  Delete "$INSTDIR\AssemblyExport.ico"
+  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${OLDNAME}"
+  RMDir /r "$APPDATA\Alibre AddOns\${OLDNAME}"
+  Delete "$INSTDIR\${NAME}.dll"
+  Delete "$INSTDIR\${NAME}.Core.dll"
+  Delete "$INSTDIR\${NAME}.adc"
+  Delete "$INSTDIR\${NAME}.ico"
   Delete "$INSTDIR\linkedin.png"
   Delete "$INSTDIR\README.txt"
   Delete "$INSTDIR\LICENSE.txt"

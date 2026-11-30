@@ -21,7 +21,7 @@ Namespace KochExportParts
 
             Dim y = 18
             Try
-                Dim ico = IO.Path.Combine(Plugin.AddOnFolder, "AssemblyExport.ico")
+                Dim ico = IO.Path.Combine(Plugin.AddOnFolder, "KochExportParts.ico")
                 If IO.File.Exists(ico) Then
                     Using i As New Icon(ico, 64, 64)
                         Dim pb As New PictureBox With {.Image = i.ToBitmap(), .SizeMode = PictureBoxSizeMode.CenterImage,
@@ -71,13 +71,13 @@ Namespace KochExportParts
         End Sub
 
         Private Shared Function AppData(rel As String) As String
-            Return IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Koch Engineering", rel)
+            Return IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KOCH Engineering", rel)
         End Function
 
         ' what goes into a problem report
         Private Shared Function ReportFiles() As String()
-            Return New String() {IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Alibre AddOns", "AssemblyExport", "addon.log"),
-                                            AppData("AssemblyExport\settings.ini"),
+            Return New String() {IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Alibre AddOns", "KochExportParts", "addon.log"),
+                                            AppData("KochExportParts\settings.ini"),
                                             AppData("updates-alibre-export-parts.ini")}
         End Function
 

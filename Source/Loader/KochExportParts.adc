@@ -1,8 +1,8 @@
 <AlibreDesignAddOn specificationVersion="2" friendlyName="KOCH Export Parts">
   <Author name="KOCH Engineering – Henrik J. Koch, Denmark" link="https://www.linkedin.com/in/henrikjkoch/"/>
   <Copyright>(c) 2026 KOCH Engineering</Copyright>
-  <DLL type="Managed" loadedWhen="Startup" location="AssemblyExport.dll"/>
-  <Icon location="AssemblyExport.ico"/>
+  <DLL type="Managed" loadedWhen="Startup" location="KochExportParts.dll"/>
+  <Icon location="KochExportParts.ico"/>
   <Menu text="Export Parts"/>
   <Description>Developed by KOCH Engineering (Henrik J. Koch, Denmark). Built with Claude (Anthropic). Exports every part in the open assembly to STL and/or STEP in one click.</Description>
   <Workspace type="Always"/>

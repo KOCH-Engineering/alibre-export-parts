@@ -39,8 +39,8 @@ A ribbon button for Alibre Design that exports **every part in the open assembly
 
 ## Install
 
-1. Download `ExportParts-Setup-x.y.z.zip` from **[Releases](../../releases)** and unzip it.
-2. Close Alibre Design and run `ExportParts-Setup-x.y.z.exe` (Yes / Next / Finish).
+1. Download `KOCH-Export-Parts-Setup-x.y.z.zip` from **[Releases](../../releases)** and unzip it.
+2. Close Alibre Design and run `KOCH-Export-Parts-Setup-x.y.z.exe` (Yes / Next / Finish).
 3. Open an assembly and click **Add-on → Export Parts → Export parts…**
 
 The installer is not code-signed, so Windows SmartScreen may say *"Windows protected your PC"*:
@@ -52,16 +52,16 @@ Uninstall from **Windows Settings → Apps → Export Parts (Alibre add-on)**.
 
 | What | Where |
 |---|---|
-| Add-on | `C:\ProgramData\Alibre AddOns\AssemblyExport` |
-| Settings | `%APPDATA%\Koch Engineering\AssemblyExport\settings.ini` |
-| Log | `%LOCALAPPDATA%\Alibre AddOns\AssemblyExport\addon.log` |
+| Add-on | `C:\ProgramData\Alibre AddOns\KochExportParts` |
+| Settings | `%APPDATA%\KOCH Engineering\KochExportParts\settings.ini` |
+| Log | `%LOCALAPPDATA%\Alibre AddOns\KochExportParts\addon.log` |
 
 ## Updates and privacy
 
 Once a day the add-on asks GitHub for the latest release of this repository (`api.github.com/repos/KOCH-Engineering/…/releases/latest`). If there is a newer version, a window shows what's new and offers **Update**, **Later** or **Skip this version**. **About → Check for updates** checks at once.
 
 - **Nothing about you is sent.** The check is an ordinary anonymous HTTPS request to GitHub – no data about you, your PC, your files or Alibre. KOCH Engineering runs no server and receives nothing.
-- **Nothing is installed without you.** You click **Update**, and Windows asks for permission when the installer runs (after you close Alibre Design).
+- **Nothing is installed without you.** You click **Update**, and Windows asks for permission when the installer runs. Usually it is installed **right away, while Alibre runs**, and the add-on reloads itself – no restart. Only when the part Alibre has open (the loader) changed, it is installed when you close Alibre Design.
 - **The download is checked** against the SHA-256 checksum GitHub publishes for the release, and checked again just before it runs.
 - **You can switch it off** at any time: **About → Check automatically once a day** (also in the update window).
 
@@ -82,7 +82,7 @@ Requirements: .NET SDK (5.0 or newer) and Alibre Design.
 1. Close Alibre Design.
 2. Double-click `install.cmd` and answer **Yes** to the administrator prompt. Later updates can be installed while Alibre is open; then click **Reload add-on**.
    It builds against the newest Alibre installation, copies the add-on to
-   `C:\ProgramData\Alibre AddOns\AssemblyExport` and registers it. Output is logged to `install.log`.
+   `C:\ProgramData\Alibre AddOns\KochExportParts` and registers it. Output is logged to `install.log`.
 
 To build the installer, install [NSIS](https://nsis.sourceforge.io/) and run
 `makensis installer\setup.nsi` after building.
@@ -90,8 +90,8 @@ To build the installer, install [NSIS](https://nsis.sourceforge.io/) and run
 ### How it works
 
 ```
-Source/Loader   AssemblyExport.dll       – the small DLL Alibre loads (references AlibreX / AlibreAddOn)
-Source/Core     AssemblyExport.Core.dll  – export, dialogs (.NET Framework 4.8, VB.NET, Alibre used late-bound)
+Source/Loader   KochExportParts.dll      – the small DLL Alibre loads (references AlibreX / AlibreAddOn)
+Source/Core     KochExportParts.Core.dll – export, dialogs (.NET Framework 4.8, VB.NET, Alibre used late-bound)
 installer/      NSIS script
 ```
 

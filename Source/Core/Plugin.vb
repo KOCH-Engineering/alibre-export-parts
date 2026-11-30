@@ -1,7 +1,7 @@
 ' KOCH Export Parts - core
 ' (c) 2026 KOCH Engineering (Henrik J. Koch, Denmark) - MIT License
 '
-' Created by the loader (AssemblyExport.dll) with the add-on folder and a log callback.
+' Created by the loader (KochExportParts.dll) with the add-on folder, a log callback and a reload callback.
 ' Alibre objects are used late-bound (Option Strict Off), so the core needs no Alibre references.
 
 Imports System.Diagnostics
@@ -32,11 +32,18 @@ Namespace KochExportParts
         End Property
 
         Public Sub New(installFolder As String, logIt As Action(Of String))
+            Me.New(installFolder, logIt, Nothing)
+        End Sub
+
+        ''' <summary>reloadIt (loader 3.0 and newer): lets an update installed while Alibre runs take effect at once.</summary>
+        Public Sub New(installFolder As String, logIt As Action(Of String), reloadIt As Action)
             AddOnFolder = installFolder
             _log = logIt
             Log("Core " & Version & " loaded")
+            Migration.Run("AssemblyExport", "KochExportParts", Nothing, AddressOf Log)
             Try
-                Updater.Start("Export Parts", "alibre-export-parts", "ExportParts-Setup-", Version, logIt, 20000, IO.Path.Combine(installFolder, "AssemblyExport.ico"))
+                Updater.Start("Export Parts", "alibre-export-parts", "KOCH-Export-Parts-Setup-", Version, logIt, 20000,
+                              IO.Path.Combine(installFolder, "KochExportParts.ico"), reloadIt)
             Catch
             End Try
         End Sub

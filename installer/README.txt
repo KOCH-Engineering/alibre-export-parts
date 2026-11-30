@@ -25,8 +25,8 @@ REQUIRES
 Alibre Design (64-bit), tested with version 29. Alibre Script is no longer needed.
 
 FILES
-  Settings:  %APPDATA%\Koch Engineering\AssemblyExport\settings.ini
-  Log:       %LOCALAPPDATA%\Alibre AddOns\AssemblyExport\addon.log
+  Settings:  %APPDATA%\KOCH Engineering\KochExportParts\settings.ini
+  Log:       %LOCALAPPDATA%\Alibre AddOns\KochExportParts\addon.log
 
 UNINSTALL
 Windows Settings -> Apps -> "Export Parts (Alibre add-on)".

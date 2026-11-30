@@ -7,7 +7,8 @@
 $ErrorActionPreference = 'Stop'
 
 $AddOnId    = '{1D4F7F94-0D33-4FB4-A519-BB15083EB6E6}'
-$InstallDir = Join-Path $env:ProgramData 'Alibre AddOns\AssemblyExport'
+$InstallDir = Join-Path $env:ProgramData 'Alibre AddOns\KochExportParts'
+$OldDir     = Join-Path $env:ProgramData 'Alibre AddOns\AssemblyExport'   # before 2.2
 $Source     = Join-Path $PSScriptRoot 'Source'
 $LoaderOut  = Join-Path $Source 'Loader\bin\Release\net48'
 $CoreOut    = Join-Path $Source 'Core\bin\Release\net48'
@@ -20,12 +21,12 @@ if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
 }
 
 $alibreRunning = [bool](Get-Process -Name 'Alibre Design' -ErrorAction SilentlyContinue)
-$loaderInstalled = Test-Path (Join-Path $InstallDir 'AssemblyExport.Core.dll')   # 2.x (1.x had no core)
+$loaderInstalled = Test-Path (Join-Path $InstallDir 'KochExportParts.Core.dll')
 $quick = $alibreRunning -and $loaderInstalled
 
 # --- core (never locked by Alibre) ---
 Write-Host 'Building core...' -ForegroundColor Cyan
-dotnet build (Join-Path $Source 'Core\AssemblyExport.Core.vbproj') -c Release
+dotnet build (Join-Path $Source 'Core\KochExportParts.Core.vbproj') -c Release
 if ($LASTEXITCODE -ne 0) { throw 'Build failed - see the output above.' }
 
 if (-not $quick) {
@@ -39,13 +40,13 @@ if (-not $quick) {
     if (-not $alibre) { throw 'No Alibre Design installation was found under Program Files.' }
     $progPath = (Join-Path $alibre.FullName 'Program') + '\'
     Write-Host "Building loader against $progPath" -ForegroundColor Cyan
-    dotnet build (Join-Path $Source 'Loader\AssemblyExport.vbproj') -c Release ("-p:AlibreProgramPath=" + $progPath + '\')   # extra \ so the trailing \ does not escape the quote
+    dotnet build (Join-Path $Source 'Loader\KochExportParts.vbproj') -c Release ("-p:AlibreProgramPath=" + $progPath + '\')   # extra \ so the trailing \ does not escape the quote
     if ($LASTEXITCODE -ne 0) { throw 'Build failed - see the output above.' }
 }
 
 Write-Host "Copying to $InstallDir" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-Copy-Item (Join-Path $CoreOut 'AssemblyExport.Core.dll') $InstallDir -Force
+Copy-Item (Join-Path $CoreOut 'KochExportParts.Core.dll') $InstallDir -Force
 Copy-Item (Join-Path $CoreOut 'linkedin.png') $InstallDir -Force
 
 if ($quick) {
@@ -55,15 +56,13 @@ if ($quick) {
     exit 0
 }
 
-Copy-Item (Join-Path $LoaderOut 'AssemblyExport.dll') $InstallDir -Force
-Copy-Item (Join-Path $LoaderOut 'AssemblyExport.adc') $InstallDir -Force
-Copy-Item (Join-Path $LoaderOut 'AssemblyExport.ico') $InstallDir -Force
-# Remove version 1.x (Alibre Script / IronPython)
-foreach ($old in @('IronPython.dll','IronPython.Modules.dll','IronPython.SQLite.dll','IronPython.Wpf.dll','Microsoft.Dynamic.dll',
-                   'Microsoft.Scripting.dll','Microsoft.Scripting.Metadata.dll','LICENSE-host-template.txt')) {
-    Remove-Item (Join-Path $InstallDir $old) -Force -ErrorAction SilentlyContinue
-}
-Remove-Item (Join-Path $InstallDir 'scripts') -Recurse -Force -ErrorAction SilentlyContinue
+Copy-Item (Join-Path $LoaderOut 'KochExportParts.dll') $InstallDir -Force
+Copy-Item (Join-Path $LoaderOut 'KochExportParts.adc') $InstallDir -Force
+Copy-Item (Join-Path $LoaderOut 'KochExportParts.ico') $InstallDir -Force
+# The add-on before 2.2 lived in ...\Alibre AddOns\AssemblyExport: remove it and its uninstall entry
+# (Alibre finds the new one through the same add-on ID; the add-on moves your settings itself)
+if (Test-Path $OldDir) { Remove-Item $OldDir -Recurse -Force; Write-Host "Removed $OldDir" }
+Remove-Item 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\AssemblyExport' -Recurse -Force -ErrorAction SilentlyContinue
 
 Write-Host 'Registering the add-on with Alibre...' -ForegroundColor Cyan
 $key = 'HKLM:\SOFTWARE\Alibre Design Add-Ons'

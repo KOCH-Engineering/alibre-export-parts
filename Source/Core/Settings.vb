@@ -1,4 +1,4 @@
-' KOCH Export Parts - settings (%APPDATA%\Koch Engineering\AssemblyExport\settings.ini - same file as version 1.x)
+' KOCH Export Parts - settings (%APPDATA%\KOCH Engineering\KochExportParts\settings.ini; before 2.2: Koch Engineering\AssemblyExport)
 Imports System.Collections.Generic
 Imports System.IO
 
@@ -22,7 +22,7 @@ Namespace KochExportParts
 
         Private Shared ReadOnly Property FilePath As String
             Get
-                Return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Koch Engineering", "AssemblyExport", "settings.ini")
+                Return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KOCH Engineering", "KochExportParts", "settings.ini")
             End Get
         End Property
 
