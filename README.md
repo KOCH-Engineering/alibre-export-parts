@@ -67,7 +67,7 @@ Once a day the add-on asks GitHub for the latest release of this repository (`ap
 
 ## Something not working? Report a problem
 
-**About → Report a problem…** – write a few lines about what happened and click **Create report**. A zip file with the add-on's log and settings is saved on your Desktop (open it first if you want to see what's in it), and your e-mail program opens with a message to KOCH Engineering: attach the zip and send it.
+**About → Report a problem…** – write a few lines about what happened and click **Create report**. A zip file with the add-on's log and settings is saved in Documents\KOCH Engineering reports (open it first if you want to see what's in it), and your e-mail program opens with a message to KOCH Engineering: attach the zip and send it.
 
 - **Nothing is sent automatically** – you decide whether to send the e-mail.
 - **Your names stay with you:** *Hide file names and my Windows user name* is ticked by default, so names of your parts, assemblies and exports become `<file 1>`, `<file 2>` …, and your Windows user name `<user>`. Your own files are not changed.
