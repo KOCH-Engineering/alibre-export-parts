@@ -3,8 +3,8 @@
 '
 ' Since autumn 2026 every add-on uses one internal name everywhere (e.g. KochExportParts). The installer
 ' moves the add-on itself; this runs in the add-on, for the current Windows user, the first time it starts:
-'   %APPDATA%\Koch Engineering\<old>          -> %APPDATA%\KOCH Engineering\<new>   (settings)
-'   %LOCALAPPDATA%\Alibre AddOns\<old>\*.log -> %LOCALAPPDATA%\Alibre AddOns\<new>  (the log, kept in front of the new one)
+'   %APPDATA%\Koch Engineering\<old settings> -> %APPDATA%\KOCH Engineering\<new>   (settings)
+'   %LOCALAPPDATA%\Alibre AddOns\<old log>    -> %LOCALAPPDATA%\Alibre AddOns\<new>  (the log, kept in front of the new one)
 '   %TEMP%\<old temp folders>                 -> deleted
 ' Nothing is overwritten: a file that already exists in the new place is kept.
 Imports System.IO
@@ -13,20 +13,21 @@ Namespace KochExportParts
 
     Friend Module Migration
 
-        Public Sub Run(oldName As String, newName As String, oldTempFolders As String(), log As Action(Of String))
-            If String.IsNullOrEmpty(oldName) OrElse String.Equals(oldName, newName, StringComparison.OrdinalIgnoreCase) Then Return
+        Public Sub Run(oldSettingsName As String, oldLogName As String, newName As String, oldTempFolders As String(), log As Action(Of String))
             Try
-                Dim roaming = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)
-                Dim n = MoveFolder(Path.Combine(roaming, "Koch Engineering", oldName), Path.Combine(roaming, "KOCH Engineering", newName))
-                If n > 0 Then log("Moved " & n & " settings files from %APPDATA%\Koch Engineering\" & oldName & " to " & newName)
+                If Not String.Equals(oldSettingsName, newName, StringComparison.OrdinalIgnoreCase) Then
+                    Dim roaming = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)
+                    Dim n = MoveFolder(Path.Combine(roaming, "Koch Engineering", oldSettingsName), Path.Combine(roaming, "KOCH Engineering", newName))
+                    If n > 0 Then log("Moved " & n & " settings files from %APPDATA%\Koch Engineering\" & oldSettingsName & " to " & newName)
+                End If
             Catch ex As Exception
                 log("Moving the settings failed: " & ex.Message)
             End Try
             Try
                 Dim local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)
-                Dim oldDir = Path.Combine(local, "Alibre AddOns", oldName)
+                Dim oldDir = Path.Combine(local, "Alibre AddOns", oldLogName)
                 Dim newDir = Path.Combine(local, "Alibre AddOns", newName)
-                If Directory.Exists(oldDir) Then
+                If Not String.Equals(oldLogName, newName, StringComparison.OrdinalIgnoreCase) AndAlso Directory.Exists(oldDir) Then
                     Directory.CreateDirectory(newDir)
                     For Each f In Directory.GetFiles(oldDir)
                         Dim target = Path.Combine(newDir, Path.GetFileName(f))
@@ -39,7 +40,7 @@ Namespace KochExportParts
                         End If
                     Next
                     TryDelete(oldDir)
-                    log("Moved the log from %LOCALAPPDATA%\Alibre AddOns\" & oldName)
+                    log("Moved the log from %LOCALAPPDATA%\Alibre AddOns\" & oldLogName)
                 End If
             Catch ex As Exception
                 log("Moving the log failed: " & ex.Message)

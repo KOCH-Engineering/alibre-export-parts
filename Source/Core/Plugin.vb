@@ -40,7 +40,7 @@ Namespace KochExportParts
             AddOnFolder = installFolder
             _log = logIt
             Log("Core " & Version & " loaded")
-            Migration.Run("AssemblyExport", "KochExportParts", Nothing, AddressOf Log)
+            Migration.Run("AssemblyExport", "AssemblyExport", "KochExportParts", Nothing, AddressOf Log)
             Try
                 Updater.Start("Export Parts", "alibre-export-parts", "KOCH-Export-Parts-Setup-", Version, logIt, 20000,
                               IO.Path.Combine(installFolder, "KochExportParts.ico"), reloadIt)
