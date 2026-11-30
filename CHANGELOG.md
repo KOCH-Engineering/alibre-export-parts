@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.1.2 – 2026-11-30
 - **Report a problem…** (About window): write what happened; the add-on saves a zip with its log and settings on your Desktop and opens an e-mail to KOCH Engineering - you attach the zip and send it. Nothing is sent automatically. File names and your Windows user name are hidden in the report by default.
+- README: *Something not working? Report a problem*.
 - Update: the installer is checked once more just before it runs. **About → Check automatically once a day** switches the daily check off and on. README: *Updates and privacy*.
 
 ## 2.1.1 – 2026-11-29
