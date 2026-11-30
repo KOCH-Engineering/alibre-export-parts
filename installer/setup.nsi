@@ -154,6 +154,7 @@ Section "Install"
     RMDir /r "$APPDATA\Alibre AddOns\${OLDNAME}"
   ${EndIf}
   DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${OLDNAME}"
+  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\KochAssemblyExport"   ; 1.x
 
   ; Register the add-on with Alibre
   WriteRegStr HKLM "SOFTWARE\Alibre Design Add-Ons" "${ADDONID}" "$INSTDIR"
@@ -178,6 +179,7 @@ Section "Uninstall"
   DeleteRegValue HKLM "SOFTWARE\Alibre Design Add-Ons" "${ADDONID}"
   DeleteRegKey HKLM "${UNINSTKEY}"
   DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${OLDNAME}"
+  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\KochAssemblyExport"   ; 1.x
   RMDir /r "$APPDATA\Alibre AddOns\${OLDNAME}"
   Delete "$INSTDIR\${NAME}.dll"
   Delete "$INSTDIR\${NAME}.Core.dll"
