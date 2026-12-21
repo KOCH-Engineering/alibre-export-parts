@@ -15,7 +15,14 @@ Unicode true
 Var Hot   ; 1 = /HOT: update while Alibre Design runs (only the core; the loader must be unchanged)
 
 !define APPNAME   "KOCH Export Parts (Alibre add-on)"
-!define VERSION   "2.2.0"
+; copyright years: first published 2026, up to the year this installer is built
+!define /date BUILDYEAR "%Y"
+!if ${BUILDYEAR} == 2026
+  !define CYEARS "2026"
+!else
+  !define CYEARS "2026-${BUILDYEAR}"
+!endif
+!define VERSION   "2.3.0"
 !define PUBLISHER "KOCH Engineering"
 !define ADDONID   "{1D4F7F94-0D33-4FB4-A519-BB15083EB6E6}"
 !define NAME      "KochExportParts"
@@ -40,14 +47,14 @@ VIAddVersionKey "ProductName" "${APPNAME}"
 VIAddVersionKey "CompanyName" "${PUBLISHER}"
 VIAddVersionKey "FileDescription" "Installer for ${APPNAME}"
 VIAddVersionKey "FileVersion" "${VERSION}"
-VIAddVersionKey "LegalCopyright" "(c) 2026 ${PUBLISHER}"
+VIAddVersionKey "LegalCopyright" "(c) ${CYEARS} ${PUBLISHER}"
 VIAddVersionKey "Comments" "Developed by ${PUBLISHER} (Henrik J. Koch, Denmark)"
 
 !define MUI_ICON   "${LOADER}\${NAME}.ico"
 !define MUI_UNICON "${LOADER}\${NAME}.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "KOCH Export Parts for Alibre Design"
-!define MUI_WELCOMEPAGE_TEXT "KOCH Engineering - Henrik J. Koch - Denmark - © 2026$\r$\nBuilt with Claude (Anthropic).$\r$\n$\r$\nExports every part of the open assembly to STL and/or STEP in one click.$\r$\n$\r$\nRequires Alibre Design (64-bit).$\r$\n$\r$\nPlease close Alibre Design before you continue."
+!define MUI_WELCOMEPAGE_TEXT "KOCH Engineering - Henrik J. Koch - Denmark - © ${CYEARS}$\r$\nBuilt with Claude (Anthropic).$\r$\n$\r$\nExports every part of the open assembly to STL and/or STEP in one click.$\r$\n$\r$\nRequires Alibre Design (64-bit).$\r$\n$\r$\nPlease close Alibre Design before you continue."
 !define MUI_FINISHPAGE_TEXT "Export Parts is installed. Thank you for using a tool from KOCH Engineering.$\r$\n$\r$\nStart Alibre Design and click Add-on > Export Parts > Export parts..."
 !define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\README.txt"
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "Show README"

@@ -22,7 +22,7 @@ A ribbon button for Alibre Design that exports **every part in the open assembly
 - Skips **suppressed** parts (and optionally **hidden** parts)
 - Remembers the last output folder and options
 - Works on a single part too
-- **Reload add-on**: install updates without restarting Alibre
+- **Updates itself:** most updates install while Alibre is open and the add-on reloads by itself
 
 ## Menu
 
@@ -30,7 +30,6 @@ A ribbon button for Alibre Design that exports **every part in the open assembly
 |---|---|
 | **Export parts…** | Choose folder and formats, then export |
 | **About…** | Version, KOCH Engineering and links |
-| **Reload add-on** | Loads a newly installed version without restarting Alibre |
 
 ## Requirements
 
@@ -67,11 +66,13 @@ Once a day the add-on asks GitHub for the latest release of this repository (`ap
 
 ## Something not working? Report a problem
 
-**About → Report a problem…** – write a few lines about what happened and click **Create report**. A zip file with the add-on's log and settings is saved in Documents\KOCH Engineering reports (open it first if you want to see what's in it), and your e-mail program opens with a message to KOCH Engineering: attach the zip and send it.
+**About → Report a problem…** – describe what happened in a few words, add your e-mail if you would like an answer (optional) and click **Send report**. The report – a zip file with the add-on's log and settings – goes over a secure connection to KOCH Engineering's own web server, which e-mails it on. You get a report number. A copy is kept in Documents\KOCH Engineering reports, so you can open it and see exactly what was sent.
 
-- **Nothing is sent automatically** – you decide whether to send the e-mail.
-- **Your names stay with you:** *Hide file names and my Windows user name* is ticked by default, so names of your parts, assemblies and exports become `<file 1>`, `<file 2>` …, and your Windows user name `<user>`. Your own files are not changed.
-- The report is only used to find the problem. Please don't post logs in the forum or on GitHub – they are public.
+- **Nothing is sent before you click Send report.** If sending fails (no internet), the add-on offers the e-mail way instead: your e-mail program opens and you attach the zip yourself.
+- **Your names stay with you:** *Hide file names and my Windows user name* is ticked by default, so names of your parts, assemblies and exports become `<file 1>`, `<file 2>` …, your Windows user name `<user>` and the PC name `<pc>`. Your own files are not changed.
+- The report is only used to find the problem, is not shared with anyone and is deleted from the server after 90 days. Please don't post logs in the forum or on GitHub – they are public.
+
+**Why a log?** It lets us follow, step by step and with exact times, what happened on your PC, so we can see exactly where it went wrong – even on a setup we have never seen. That is all it is used for. It stays on your PC until you send a report.
 
 There are many Alibre versions, printers, slicers and Windows setups out there – far more than can be tested here. A report is the quickest way to get a problem on your PC fixed.
 
@@ -80,7 +81,7 @@ There are many Alibre versions, printers, slicers and Windows setups out there �
 Requirements: .NET SDK (5.0 or newer) and Alibre Design.
 
 1. Close Alibre Design.
-2. Double-click `install.cmd` and answer **Yes** to the administrator prompt. Later updates can be installed while Alibre is open; then click **Reload add-on**.
+2. Double-click `install.cmd` and answer **Yes** to the administrator prompt. Later updates can be installed while Alibre is open; the add-on reloads itself.
    It builds against the newest Alibre installation, copies the add-on to
    `C:\ProgramData\Alibre AddOns\KochExportParts` and registers it. Output is logged to `install.log`.
 
@@ -95,7 +96,7 @@ Source/Core     KochExportParts.Core.dll – export, dialogs (.NET Framework 4.8
 installer/      NSIS script
 ```
 
-Alibre locks the add-on DLL while it runs, so the loader only reads the core into memory. **Reload add-on** swaps in a newly installed core. The export walks the assembly through the AlibreX API on Alibre's own UI thread and calls `ExportSTL2` / `ExportAP214` (AP242, AP203) on each unique part.
+Alibre locks the add-on DLL while it runs, so the loader only reads the core into memory. When a new core is installed, the add-on notices it and swaps it in by itself. The export walks the assembly through the AlibreX API on Alibre's own UI thread and calls `ExportSTL2` / `ExportAP214` (AP242, AP203) on each unique part.
 
 Version 1.x ran a Python script through Alibre Script / IronPython. 2.0 does the same work directly in .NET, uses the same settings file, and removes the old files when it is installed.
 
@@ -113,4 +114,4 @@ Alibre and Alibre Design are trademarks of Alibre, LLC. This project is not affi
 
 ## Support
 
-This project is free and open source. If it saves you time and you'd like to say thanks, you can [buy me a coffee ☕](https://buymeacoffee.com/henrikkoch) – thank you!
+This project is free and open source. If it saves you time and you'd like to say thanks, you can [♥ sponsor KOCH Engineering](https://github.com/sponsors/KOCH-Engineering?frequency=one-time) on GitHub – thank you!

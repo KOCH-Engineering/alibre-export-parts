@@ -2,8 +2,8 @@
 ' (c) 2026 KOCH Engineering (Henrik J. Koch, Denmark) - MIT License
 '
 ' This small DLL is what Alibre loads and locks. It reads KochExportParts.Core.dll into memory
-' (so that file is never locked). After installing a new core, "Reload add-on" picks it up
-' without restarting Alibre Design.
+' (so that file is never locked). After installing a new core, the core notices it
+' and reloads itself without restarting Alibre Design.
 
 Option Strict Off
 
@@ -48,7 +48,6 @@ Namespace AlibreAddOnAssembly
         Private Const ROOT_ID As Integer = 4700
         Private Const CMD_EXPORT As Integer = 4701
         Private Const CMD_ABOUT As Integer = 4702
-        Private Const CMD_RELOAD As Integer = 4703
         Private Const TITLE As String = "Export Parts"
 
         Private ReadOnly _root As IADRoot
@@ -135,7 +134,7 @@ Namespace AlibreAddOnAssembly
 
         Public Function SubMenuItems(menuId As Integer) As Array Implements IAlibreAddOn.SubMenuItems
             If menuId <> ROOT_ID Then Return Nothing
-            Return New Integer() {CMD_EXPORT, CMD_ABOUT, CMD_RELOAD}
+            Return New Integer() {CMD_EXPORT, CMD_ABOUT}
         End Function
 
         Public Function MenuItemText(menuId As Integer) As String Implements IAlibreAddOn.MenuItemText
@@ -143,7 +142,6 @@ Namespace AlibreAddOnAssembly
                 Case ROOT_ID : Return "Export Parts"
                 Case CMD_EXPORT : Return "Export parts…"
                 Case CMD_ABOUT : Return "About…"
-                Case CMD_RELOAD : Return "Reload add-on"
                 Case Else : Return String.Empty
             End Select
         End Function
@@ -152,7 +150,6 @@ Namespace AlibreAddOnAssembly
             Select Case menuId
                 Case CMD_EXPORT : Return "Export every part of the open assembly (or the open part) to STL and/or STEP"
                 Case CMD_ABOUT : Return "KOCH Engineering · Henrik J. Koch · Denmark"
-                Case CMD_RELOAD : Return "Load a newly installed version without restarting Alibre Design"
                 Case Else : Return "KOCH Export Parts"
             End Select
         End Function
@@ -173,15 +170,6 @@ Namespace AlibreAddOnAssembly
         Public Function InvokeCommand(menuId As Integer, sessionIdentifier As String) As IAlibreAddOnCommand Implements IAlibreAddOn.InvokeCommand
             Dim owner As IWin32Window = New AlibreWindow(_hwnd)
             Try
-                If menuId = CMD_RELOAD Then
-                    Dim before = _coreVersion
-                    UnloadCore()
-                    LoadCore()
-                    Log.Write("Reloaded core " & before & " -> " & _coreVersion)
-                    MessageBox.Show(owner, If(_core Is Nothing, "Reload failed - see the log:" & vbCrLf & Log.FilePath,
-                                              "Export Parts reloaded (version " & _coreVersion & ")."), TITLE)
-                    Return Nothing
-                End If
                 If _core Is Nothing Then LoadCore()
                 If _core Is Nothing Then
                     MessageBox.Show(owner, "The add-on could not start. See the log:" & vbCrLf & Log.FilePath, TITLE)
