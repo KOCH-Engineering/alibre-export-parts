@@ -2,6 +2,10 @@
 
 
 
+## 2.3.1 – 2026-12-23
+- Report a problem: a report that cannot be sent right away is kept and sent by itself the next time Alibre Design starts – no e-mail program needed. The add-on's log notes each step of sending. The "Thank you – sent" message comes on top of Alibre and names the folder of the copy, and the report tells a little more about the computer (virtual machine or not, screen scaling, whether the 3Dconnexion driver runs).
+- When an update can only be finished with Alibre closed, the add-on says so clearly, and the installer no longer waits unseen while Alibre is running.
+
 ## 2.3.0 – 2026-12-21
 - **Send a problem report with one click.** *About → Report a problem…* now has **Send report**: the zip with the log and settings goes over a secure connection straight to KOCH Engineering's own web server, which passes it on by e-mail – no e-mail program, no attaching. Nothing is sent before you click it. You can add your e-mail address if you would like an answer. Reports are deleted from the server after 90 days. If sending fails (no internet), the e-mail way is offered as before.
 - **Simpler menu:** *Reload add-on* is gone – the add-on now notices a newly installed version and reloads itself.

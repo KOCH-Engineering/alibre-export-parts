@@ -48,6 +48,10 @@ Namespace KochExportParts
                               IO.Path.Combine(installFolder, "KochExportParts.ico"), reloadIt)
             Catch
             End Try
+            Try
+                ReportUpload.SendKeptLater("Export Parts", logIt, 90000)   ' reports that could not be sent before
+            Catch
+            End Try
             _watch = New CoreWatch(installFolder, "KochExportParts.Core.dll", reloadIt, AddressOf Log)
         End Sub
 
